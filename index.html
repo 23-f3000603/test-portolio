@@ -3,10 +3,1190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Portfolio</title>
+    <title>Ajay Nunugoppula | CSE Student & Developer</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts - Fira Code (monospace) and Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           ROOT VARIABLES - Syntax Highlighting Colors
+           ============================================ */
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1f2937;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-purple: #bc8cff;
+            --accent-pink: #ff7b72;
+            --accent-yellow: #ffd700;
+            --glow-blue: rgba(88, 166, 255, 0.3);
+            --glow-green: rgba(63, 185, 80, 0.3);
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ============================================
+           GLOBAL STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        code, .monospace {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-purple);
+        }
+
+        /* ============================================
+           NAVIGATION BAR
+           ============================================ */
+        .navbar {
+            background-color: rgba(13, 17, 23, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(88, 166, 255, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar-brand {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-blue) !important;
+            text-shadow: 0 0 20px var(--glow-blue);
+        }
+
+        .navbar-brand::before {
+            content: '{ ';
+            color: var(--accent-green);
+        }
+
+        .navbar-brand::after {
+            content: ' }';
+            color: var(--accent-green);
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-blue) !important;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        /* Animated background grid */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(88, 166, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 166, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+            font-family: 'Fira Code', monospace;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .terminal-line {
+            font-family: 'Fira Code', monospace;
+            color: var(--text-secondary);
+            margin: 0.5rem 0;
+        }
+
+        .terminal-line span {
+            color: var(--accent-pink);
+        }
+
+        /* Animated cursor */
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--accent-blue);
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn-custom {
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Fira Code', monospace;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-custom:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-custom {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary-custom:hover {
+            background: transparent;
+            color: var(--accent-blue);
+            box-shadow: 0 0 20px var(--glow-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--accent-purple);
+            color: var(--bg-primary);
+            box-shadow: 0 0 20px rgba(188, 140, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           SECTION STYLES
+           ============================================ */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before {
+            content: '<';
+            color: var(--accent-green);
+            margin-right: 10px;
+        }
+
+        .section-title::after {
+            content: '/>';
+            color: var(--accent-green);
+            margin-left: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ============================================
+           CARD COMPONENTS
+           ============================================ */
+        .card-custom {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-custom::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-green));
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-custom:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        #about {
+            background: var(--bg-secondary);
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .highlight {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .education-card {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-green);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .cgpa-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* ============================================
+           SKILLS SECTION
+           ============================================ */
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h4 {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--accent-blue);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-badge:hover {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--glow-blue);
+        }
+
+        /* ============================================
+           PROJECTS SECTION
+           ============================================ */
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, transparent, var(--accent-blue));
+            opacity: 0.1;
+            border-radius: 0 12px 0 100%;
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--card-shadow);
+        }
+
+        .project-number {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            color: var(--accent-purple);
+            padding: 0.3rem 0.8rem;
+            margin: 0.3rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* ============================================
+           ACHIEVEMENTS SECTION
+           ============================================ */
+        #achievements {
+            background: var(--bg-secondary);
+        }
+
+        .achievement-item {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .achievement-icon {
+            color: var(--accent-yellow);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 0 20px var(--glow-blue);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid rgba(88, 166, 255, 0.1);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .footer-text span {
+            color: var(--accent-pink);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ============================================
+           THEME TOGGLE
+           ============================================ */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 50%;
+            color: var(--bg-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--glow-blue);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        /* Light theme variables */
+        body.light-theme {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --bg-tertiary: #e1e4e8;
+            --text-primary: #24292e;
+            --text-secondary: #586069;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to My Portfolio</h1>
-    <p>This is a placeholder for my portfolio website.</p>
+
+    <!-- ============================================
+         NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">AN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 hero-content">
+                    <div class="terminal-line">$ whoami</div>
+                    <h1 class="hero-title">Ajay Nunugoppula</h1>
+                    <h2 class="hero-subtitle">Full-Stack Developer & CSE Student</h2>
+                    <p class="hero-description">
+                        Building innovative web applications, teaching technical concepts, and preparing for the next big opportunity. From code to workshops, I transform ideas into impactful solutions.
+                    </p>
+                    <div class="terminal-line">
+                        <span>Location:</span> Namapur, Telangana, India<span class="cursor"></span>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#projects" class="btn btn-custom btn-primary-custom me-3">
+                            <i class="bi bi-code-slash me-2"></i>View Projects
+                        </a>
+                        <a href="#contact" class="btn btn-custom btn-outline-custom">
+                            <i class="bi bi-envelope me-2"></i>Get In Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         ============================================ -->
+    <section id="about">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">// Getting to know the developer behind the code</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="about-content">
+                        <p>
+                            Hello! I'm <span class="highlight">Ajay Nunugoppula</span>, a passionate Computer Science Engineering student in my 3rd year, currently maintaining a stellar <span class="highlight">9.79 CGPA</span>. I'm on an exciting journey preparing for campus placements while actively developing web applications and sharing knowledge through technical workshops and my YouTube channel.
+                        </p>
+                        <p>
+                            My interests span across <span class="highlight">web development</span>, <span class="highlight">technical education</span>, <span class="highlight">competitive programming</span>, and <span class="highlight">database systems</span>. I believe in the power of code to solve real-world problems and the importance of sharing knowledge to uplift the community.
+                        </p>
+                        <p>
+                            When I'm not coding or teaching, you'll find me <span class="highlight">trekking</span> through nature, capturing <span class="highlight">sunrise photographs</span>, or organizing programming workshops to inspire fellow students. I thrive on challenges and continuous learning, always pushing the boundaries of what's possible.
+                        </p>
+                    </div>
+                    
+                    <div class="education-card">
+                        <h4><i class="bi bi-mortarboard me-2"></i>Current Education</h4>
+                        <p class="mb-2"><strong>BTech, Computer Science Engineering</strong></p>
+                        <p class="mb-0 text-secondary">3rd Year Student</p>
+                        <span class="cgpa-badge">CGPA: 9.79</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SKILLS SECTION
+         ============================================ -->
+    <section id="skills">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Skills</h2>
+                <p class="section-subtitle">// My technical arsenal and expertise</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="skill-category fade-in">
+                        <h4><i class="bi bi-code-square me-2"></i>Programming Languages</h4>
+                        <div>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">C++</span>
+                            <span class="skill-badge">HTML/CSS</span>
+                            <span class="skill-badge">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category fade-in">
+                        <h4><i class="bi bi-layers me-2"></i>Technologies & Frameworks</h4>
+                        <div>
+                            <span class="skill-badge">Full-Stack Development</span>
+                            <span class="skill-badge">Vue.js</span>
+                            <span class="skill-badge">Flask</span>
+                            <span class="skill-badge">MySQL</span>
+                            <span class="skill-badge">API Integration</span>
+                            <span class="skill-badge">Database Design</span>
+                            <span class="skill-badge">Version Control</span>
+                            <span class="skill-badge">Cloud Deployment</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category fade-in">
+                        <h4><i class="bi bi-tools me-2"></i>Platforms & Tools</h4>
+                        <div>
+                            <span class="skill-badge">GitHub</span>
+                            <span class="skill-badge">Amazon India</span>
+                            <span class="skill-badge">YouTube</span>
+                            <span class="skill-badge">Gmail</span>
+                            <span class="skill-badge">CodePen</span>
+                            <span class="skill-badge">Hostinger</span>
+                            <span class="skill-badge">Supabase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROJECTS SECTION
+         ============================================ -->
+    <section id="projects">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Projects</h2>
+                <p class="section-subtitle">// Building solutions that make a difference</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    
+                    <!-- Project 1 -->
+                    <div class="project-card fade-in">
+                        <div class="project-number">// Project 01</div>
+                        <h3 class="project-title">Quiz Master Application</h3>
+                        <p class="text-secondary mb-3">
+                            A comprehensive quiz application built with modern web technologies featuring real-time scoring, dynamic question loading, and user authentication. Designed to facilitate interactive learning experiences with a sleek, responsive interface.
+                        </p>
+                        <div>
+                            <span class="project-tech">Vue.js</span>
+                            <span class="project-tech">Flask</span>
+                            <span class="project-tech">MySQL</span>
+                            <span class="project-tech">REST API</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card fade-in">
+                        <div class="project-number">// Project 02</div>
+                        <h3 class="project-title">100x Workshop Series Website</h3>
+                        <p class="text-secondary mb-3">
+                            An engaging website platform for hosting and managing technical workshops. Features include event registration, resource sharing, live updates, and interactive sessions to empower students with technical skills.
+                        </p>
+                        <div>
+                            <span class="project-tech">HTML</span>
+                            <span class="project-tech">CSS</span>
+                            <span class="project-tech">JavaScript</span>
+                            <span class="project-tech">Responsive Design</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card fade-in">
+                        <div class="project-number">// Project 03</div>
+                        <h3 class="project-title">Educational YouTube Channel</h3>
+                        <p class="text-secondary mb-3">
+                            Creating and publishing educational content focused on Computer Science Engineering concepts. The channel helps students understand complex topics through simplified explanations, practical demonstrations, and coding tutorials.
+                        </p>
+                        <div>
+                            <span class="project-tech">Content Creation</span>
+                            <span class="project-tech">Video Editing</span>
+                            <span class="project-tech">CSE Concepts</span>
+                            <span class="project-tech">Teaching</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card fade-in">
+                        <div class="project-number">// Project 04</div>
+                        <h3 class="project-title">Email Automation Scripts</h3>
+                        <p class="text-secondary mb-3">
+                            Developed Python automation scripts to streamline email workflows, including bulk email sending, response automation, and scheduled notifications. Improved productivity and communication efficiency through smart automation.
+                        </p>
+                        <div>
+                            <span class="project-tech">Python</span>
+                            <span class="project-tech">Automation</span>
+                            <span class="project-tech">Gmail API</span>
+                            <span class="project-tech">Scripting</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card fade-in">
+                        <div class="project-number">// Project 05</div>
+                        <h3 class="project-title">Portfolio Development</h3>
+                        <p class="text-secondary mb-3">
+                            Designed and developed modern, responsive portfolio websites showcasing projects and skills. Focus on user experience, performance optimization, and contemporary design principles to create impactful digital presences.
+                        </p>
+                        <div>
+                            <span class="project-tech">HTML/CSS</span>
+                            <span class="project-tech">JavaScript</span>
+                            <span class="project-tech">Bootstrap</span>
+                            <span class="project-tech">UI/UX Design</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ACHIEVEMENTS SECTION
+         ============================================ -->
+    <section id="achievements">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Achievements</h2>
+                <p class="section-subtitle">// Milestones and recognitions</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    
+                    <div class="achievement-item fade-in">
+                        <i class="bi bi-trophy achievement-icon"></i>
+                        <div style="display: inline-block; vertical-align: top; width: calc(100% - 60px);">
+                            <h4 class="mb-2">Perplexity Campus Partner at IIT Madras</h4>
+                            <p class="text-secondary mb-0">
+                                Organized and conducted technical workshops as a Perplexity Campus Partner at IIT Madras, facilitating knowledge sharing and empowering students with cutting-edge AI and technology insights.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="achievement-item fade-in">
+                        <i class="bi bi-briefcase achievement-icon"></i>
+                        <div style="display: inline-block; vertical-align: top; width: calc(100% - 60px);">
+                            <h4 class="mb-2">Full Stack Developer Intern</h4>
+                            <p class="text-secondary mb-0">
+                                Worked as a Full Stack Developer Intern at Hyderabad Water Supply Board, contributing to real-world projects involving web application development, database management, and system optimization.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="achievement-item fade-in">
+                        <i class="bi bi-star achievement-icon"></i>
+                        <div style="display: inline-block; vertical-align: top; width: calc(100% - 60px);">
+                            <h4 class="mb-2">Academic Excellence - 9.79 CGPA</h4>
+                            <p class="text-secondary mb-0">
+                                Consistently maintained exceptional academic performance with a CGPA of 9.79, demonstrating dedication to learning and mastery of Computer Science Engineering concepts.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+         ============================================ -->
+    <section id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">// Let's connect and build something amazing</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-card fade-in">
+                        <i class="bi bi-envelope contact-icon"></i>
+                        <h3 class="mb-3 monospace">ajay2gmail.com</h3>
+                        <p class="text-secondary mb-4">
+                            Feel free to reach out for collaborations, opportunities, or just to say hello! I'm always excited to connect with fellow developers and tech enthusiasts.
+                        </p>
+                        
+                        <div class="social-links">
+                            <a href="https://github.com" target="_blank" class="social-icon" title="GitHub">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" class="social-icon" title="YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="mailto:ajay2gmail.com" class="social-icon" title="Email">
+                                <i class="bi bi-envelope-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">
+                &lt;/&gt; with <span>♥</span> by Ajay Nunugoppula | © 2025 All Rights Reserved
+            </p>
+            <p class="footer-text mt-2" style="font-size: 0.9rem;">
+                // Crafted with passion, powered by code
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         THEME TOGGLE BUTTON
+         ============================================ -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <i class="bi bi-moon-stars-fill"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // SMOOTH SCROLLING FOR NAVIGATION LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // ============================================
+        // INTERSECTION OBSERVER FOR FADE-IN ANIMATIONS
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ============================================
+        // THEME TOGGLE FUNCTIONALITY
+        // ============================================
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            body.classList.add('light-theme');
+            icon.classList.remove('bi-moon-stars-fill');
+            icon.classList.add('bi-sun-fill');
+        }
+
+        themeToggle.addEventListener('click', function() {
+            body.classList.toggle('light-theme');
+            
+            // Update icon
+            if (body.classList.contains('light-theme')) {
+                icon.classList.remove('bi-moon-stars-fill');
+                icon.classList.add('bi-sun-fill');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.remove('bi-sun-fill');
+                icon.classList.add('bi-moon-stars-fill');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // ============================================
+        // TYPING EFFECT FOR HERO SECTION
+        // ============================================
+        const terminalLine = document.querySelector('.terminal-line span');
+        if (terminalLine) {
+            const originalText = terminalLine.textContent;
+            terminalLine.textContent = '';
+            let i = 0;
+            
+            function typeWriter() {
+                if (i < originalText.length) {
+                    terminalLine.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            // Start typing after a short delay
+            setTimeout(typeWriter, 1000);
+        }
+
+        // ============================================
+        // ACTIVE NAV LINK HIGHLIGHTING
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ============================================
+        // SKILL BADGE CLICK EFFECT
+        // ============================================
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                // Create ripple effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                }, 150);
+            });
+        });
+
+        // ============================================
+        // CONSOLE GREETING (Easter Egg)
+        // ============================================
+        console.log('%c👋 Hello, Developer!', 'color: #58a6ff; font-size: 20px; font-weight: bold;');
+        console.log('%cWelcome to my portfolio. Curious about the code? Feel free to explore!', 'color: #3fb950; font-size: 14px;');
+        console.log('%c// Built with passion and lots of coffee ☕', 'color: #8b949e; font-size: 12px; font-style: italic;');
+
+        // ============================================
+        // PREVENT CONSOLE ERRORS ON MISSING ELEMENTS
+        // ============================================
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+
 </body>
 </html>
